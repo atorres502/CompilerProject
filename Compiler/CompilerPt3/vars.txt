@@ -1,0 +1,2 @@
+x t_integer
+s t_string

@@ -1,0 +1,508 @@
+Alex Jimenez
+// Runtime Global Methods
+void dump() { // prints vartable, instable, symboltable
+	for (int i = 0; i < insttable.size(); i++) {
+		cout << i << ": " << insttable[i]->toString() << endl;
+	}
+	for (const auto& it : symboltable) {
+		cout << it.first << " " << it.second << endl;
+	}
+	for (const auto& it : symbolvalues) {
+		cout << it.first << " " << it.second << endl;
+	}
+}
+
+
+#1 Testing non initialized variables.
+t_var var
+t_integer integer
+t_id x
+s_semi ;
+t_string string
+t_id y
+s_semi ;
+t_main main
+t_output output
+s_lparen (
+t_id x
+s_rparen )
+t_output output
+s_lparen (
+t_id y
+s_rparen )
+t_end end
+
+#Vars 1
+x t_integer
+y t_string
+
+
+
+#2 Tests division by zero logic error. Expect program to crash or handle divide by zero gracefully.
+t_var var
+t_integer integer
+t_id x
+s_semi ;
+t_integer integer
+t_id y
+s_semi ;
+t_main main
+t_id x
+s_assign =
+t_number 10
+s_semi ;
+t_id y
+s_assign =
+t_number 0
+s_semi ;
+t_id x
+s_assign =
+t_id x
+s_div /
+t_id y
+s_semi ;
+t_output output
+s_lparen (
+t_id x
+s_rparen )
+t_end end
+
+#Vars 2
+x t_integer
+y t_integer
+
+
+
+#3 Tests an infinite loop where condition never becomes false. Expect program to loop indefinitely or crash once it's out of memory.
+t_var var
+t_integer integer
+t_id x
+s_semi ;
+t_main main
+t_id x
+s_assign =
+t_number 1
+s_semi ;
+t_while while
+s_lparen (
+t_id x
+s_gt >
+t_number 0
+s_rparen )
+t_loop loop
+t_output output
+s_lparen (
+t_id x
+s_rparen )
+t_end end
+t_loop loop
+t_end end
+
+#Vars 3
+x t_integer
+
+
+#4 Tests nested if/else inside a while loop acting as a counter, expect output of "big" for x > 5 and "small" for x <= 5.
+t_var var
+t_integer integer
+t_id x
+s_semi ;
+t_integer integer
+t_id count
+s_semi ;
+t_string string
+t_id result
+s_semi ;
+t_main main
+t_id x
+s_assign =
+t_number 1
+s_semi ;
+t_id count
+s_assign =
+t_number 0
+s_semi ;
+t_while while
+s_lparen (
+t_id count
+s_lt <
+t_number 8
+s_rparen )
+t_loop loop
+t_if if
+s_lparen (
+t_id x
+s_gt >
+t_number 5
+s_rparen )
+t_then then
+t_id result
+s_assign =
+t_text big
+s_semi ;
+t_else else
+t_id result
+s_assign =
+t_text small
+s_semi ;
+t_end end
+t_if if
+t_output output
+s_lparen (
+t_id result
+s_rparen )
+t_id x
+s_assign =
+t_id x
+s_plus +
+t_number 1
+s_semi ;
+t_id count
+s_assign =
+t_id count
+s_plus +
+t_number 1
+s_semi ;
+t_end end
+t_loop loop
+t_end end
+
+#Vars 4
+x t_integer
+count t_integer
+result t_string
+
+
+
+#5 Tests user input feeding into arithmetic and output, expect the output to be the user's number multiplied by 2 then added to 10.
+t_var var
+t_integer integer
+t_id x
+s_semi ;
+t_integer integer
+t_id result
+s_semi ;
+t_main main
+t_input input
+s_lparen (
+t_id x
+s_rparen )
+t_id result
+s_assign =
+t_id x
+s_mult *
+t_number 2
+s_plus +
+t_number 10
+s_semi ;
+t_output output
+s_lparen (
+t_id result
+s_rparen )
+t_end end
+
+#Vars 5
+x t_integer
+result t_integer
+
+
+#6 Tests complex logical and relational expressions with all operators on both integer and string types, expect outputs of various computed results and condition outcomes.
+t_var var
+t_integer integer
+t_id x
+s_semi ;
+t_integer integer
+t_id y
+s_semi ;
+t_integer integer
+t_id z
+s_semi ;
+t_string string
+t_id a
+s_semi ;
+t_string string
+t_id b
+s_semi ;
+t_main main
+t_id x
+s_assign =
+t_number 10
+s_semi ;
+t_id y
+s_assign =
+t_number 4
+s_semi ;
+t_id z
+s_assign =
+t_id x
+s_plus +
+t_id y
+s_mult *
+t_number 2
+s_minus -
+t_number 3
+s_div /
+t_number 1
+s_mod %
+t_number 5
+s_semi ;
+t_id a
+s_assign =
+t_text hello
+s_semi ;
+t_id b
+s_assign =
+t_text world
+s_semi ;
+t_output output
+s_lparen (
+t_id z
+s_rparen )
+t_if if
+s_lparen (
+t_id x
+s_gt >
+t_number 5
+s_and and
+t_id y
+s_lt <
+t_number 10
+s_rparen )
+t_then then
+t_output output
+s_lparen (
+t_text int and condition true
+s_rparen )
+t_end end
+t_if if
+t_if if
+s_lparen (
+t_id x
+s_ge >=
+t_number 10
+s_or or
+t_id y
+s_le <=
+t_number 4
+s_rparen )
+t_then then
+t_output output
+s_lparen (
+t_text int or condition true
+s_rparen )
+t_end end
+t_if if
+t_if if
+s_lparen (
+t_id x
+s_eq ==
+t_number 10
+s_and and
+t_id y
+s_ne !=
+t_number 99
+s_rparen )
+t_then then
+t_output output
+s_lparen (
+t_text eq and ne condition true
+s_rparen )
+t_end end
+t_if if
+t_if if
+s_lparen (
+t_id a
+s_eq ==
+t_text hello
+s_and and
+t_id b
+s_eq ==
+t_text world
+s_rparen )
+t_then then
+t_id a
+s_assign =
+t_id a
+s_plus +
+t_text world
+s_semi ;
+t_output output
+s_lparen (
+t_id a
+s_rparen )
+t_end end
+t_if if
+t_if if
+s_lparen (
+t_id b
+s_gt >
+t_text abc
+s_or or
+t_id b
+s_lt <
+t_text zzz
+s_rparen )
+t_then then
+t_output output
+s_lparen (
+t_text string relational true
+s_rparen )
+t_end end
+t_if if
+t_end end
+
+
+#Vars 6
+x t_integer
+y t_integer
+z t_integer
+a t_string
+b t_string
+
+
+#7 Tests basic assignment, modulo, string concatenation, and output. Expect x=5, y=1, z=helloworld.
+t_var var
+t_integer integer
+t_id x
+s_semi ;
+t_integer integer
+t_id y
+s_semi ;
+t_string string
+t_id z
+s_semi ;
+t_main main
+t_id x
+s_assign =
+t_number 5
+s_semi ;
+t_id y
+s_assign =
+t_number 10
+s_mod %
+t_number 3
+s_semi ;
+t_id z
+s_assign =
+t_text hello
+s_plus +
+t_text world
+s_semi ;
+t_output output
+s_lparen (
+t_id x
+s_rparen )
+t_output output
+s_lparen (
+t_id y
+s_rparen )
+t_output output
+s_lparen (
+t_id z
+s_rparen )
+t_end end
+
+
+vars7.txt:
+
+x t_integer
+y t_integer
+z t_string
+
+
+#8 Tests variable reassignment, terminating while loop, if with no else, string input, and empty while body in one file. Expect: 5, 20, 5 4 3 2 1, nothing for false if, user string echoed back, nothing for empty while.
+t_var var
+t_integer integer
+t_id x
+s_semi ;
+t_string string
+t_id s
+s_semi ;
+t_main main
+t_id x
+s_assign =
+t_number 5
+s_semi ;
+t_output output
+s_lparen (
+t_id x
+s_rparen )
+t_id x
+s_assign =
+t_number 20
+s_semi ;
+t_output output
+s_lparen (
+t_id x
+s_rparen )
+t_id x
+s_assign =
+t_number 5
+s_semi ;
+t_while while
+s_lparen (
+t_id x
+s_gt >
+t_number 0
+s_rparen )
+t_loop loop
+t_output output
+s_lparen (
+t_id x
+s_rparen )
+t_id x
+s_assign =
+t_id x
+s_minus -
+t_number 1
+s_semi ;
+t_end end
+t_loop loop
+t_id x
+s_assign =
+t_number 3
+s_semi ;
+t_if if
+s_lparen (
+t_id x
+s_gt >
+t_number 10
+s_rparen )
+t_then then
+t_output output
+s_lparen (
+t_text should not print
+s_rparen )
+t_end end
+t_if if
+t_input input
+s_lparen (
+t_id s
+s_rparen )
+t_output output
+s_lparen (
+t_id s
+s_rparen )
+t_id x
+s_assign =
+t_number 0
+s_semi ;
+t_while while
+s_lparen (
+t_id x
+s_gt >
+t_number 5
+s_rparen )
+t_loop loop
+t_output output
+s_lparen (
+t_text should not print
+s_rparen )
+t_end end
+t_loop loop
+t_end end
+
+
+vars8.txt
+x t_integer
+s t_string

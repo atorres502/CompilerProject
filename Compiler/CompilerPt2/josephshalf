@@ -1,0 +1,162 @@
+int SyntaxAnalyzer::vars() {
+    bool isComma = true;
+    string type = "";
+    if (tokitr != tokens.end() && (*tokitr == "t_integer" || *tokitr == "t_string")) {
+        type = *tokitr;
+        tokitr++; lexitr++;
+        while (tokitr != tokens.end() && isComma) {
+            if (*tokitr == "t_id") {
+                if (symboltable.contains(*lexitr)) {
+                    return false;
+                }
+                symboltable[*lexitr] = type;
+                tokitr++; lexitr++;
+            }
+            else {
+                return false;
+            }
+            if (tokitr != tokens.end() && *tokitr == "s_comma") {
+                tokitr++; lexitr++;
+            }
+            else {
+                isComma = false;
+            }
+        }
+        if (tokitr != tokens.end() && *tokitr == "s_semi") {
+            lexitr++; tokitr++;
+            return true;
+        }
+        return false;
+    }
+  return false;
+}
+
+int SyntaxAnalyzer::stmt() {
+    if (ifstmt()) {
+        return true;
+    }
+    if (whilestmt()) {
+        return true;
+    }
+    if (assignstmt()) {
+        return true;
+    }
+    if (inputstmt()) {
+        return true;
+    }
+    if (outputstmt()) {
+        return true;
+    }
+    return false;
+}
+
+bool SyntaxAnalyzer::whilestmt() {
+    if (tokitr != tokens.end() && *tokitr != "t_while") {
+        return false;
+    }
+    lexitr++; tokitr++;
+    if (tokitr != tokens.end() && *tokitr != "s_lparen") {
+        return false;
+    }
+    lexitr++; tokitr++;
+    if (!logexpr()) {
+        return false;
+    }
+    if (tokitr != tokens.end() && *tokitr != "s_rparen") {
+        return false;
+    }
+    lexitr++; tokitr++;
+    if (tokitr != tokens.end() && *tokitr != "t_loop") {
+        return false;
+    }
+    lexitr++; tokitr++;
+    if (!stmtlist()) {
+     return false;
+    }
+    if (tokitr != tokens.end() && *tokitr != "t_end") {
+        return false;
+    }
+    lexitr++; tokitr++;
+    if (tokitr != tokens.end() && *tokitr != "t_loop") {
+        return false;
+    }
+    lexitr++; tokitr++;
+    return true;
+}
+
+bool SyntaxAnalyzer::inputstmt() {
+    if (tokitr != tokens.end() && *tokitr != "t_input") {
+        return false;
+    }
+    lexitr++; tokitr++;
+    if (tokitr != tokens.end() && *tokitr != "s_lparen"){
+        return false;
+    }
+    lexitr++; tokitr++;
+    if ((tokitr != tokens.end() && *tokitr != "t_id") || !symboltable.contains(*lexitr) ) {
+        return false;
+    }
+    lexitr++; tokitr++;
+    if (tokitr != tokens.end() && *tokitr != "s_rparen"){
+        return false;
+    }
+    lexitr++; tokitr++;
+    return true;
+}
+
+
+bool SyntaxAnalyzer::relop() {
+    if (tokitr != tokens.end() && (*tokitr == "s_eq" || *tokitr == "s_gt" || *tokitr == "s_lt" || *tokitr == "s_ne" || *tokitr == "s_ge" || *tokitr == "s_le")) {
+        lexitr++; tokitr++;
+        return true;
+    }
+    return false;
+}
+
+bool SyntaxAnalyzer::arithop() {
+    if (tokitr != tokens.end() && (*tokitr == "s_plus" || *tokitr == "s_minus" || *tokitr == "s_mult" || *tokitr == "s_div" || *tokitr == "s_mod")) {
+        lexitr++; tokitr++;
+        return true;
+    }
+    return false;
+}
+
+bool SyntaxAnalyzer::relexpr() {
+    if (!arithmexpr()) {
+        return false;
+    }
+
+    if (!relop()) {
+        return false;
+    }
+    if (!arithmexpr()) {
+        return false;
+    }
+    return true;
+}
+
+bool SyntaxAnalyzer::arithmexpr() {
+    if (!numterm()) {
+        return false;
+    }
+    while (arithop()) {
+        if (!numterm()) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool SyntaxAnalyzer::strterm() {
+    if (tokitr != tokens.end() && *tokitr == "t_text" ) {
+        lexitr++; tokitr++;
+        return true;
+    }
+    if (tokitr != tokens.end() && *tokitr == "t_id" ) {
+        if (symboltable.contains(*lexitr) && (symboltable[*lexitr] == "t_string")) {
+            lexitr++; tokitr++;
+            return true;
+        }
+    }
+    return false;
+}

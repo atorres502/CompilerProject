@@ -1,0 +1,18 @@
+var
+    string t;
+    integer x;
+    integer y;
+    integer z;
+    integer a;
+main
+    y = 5;
+    x = y + 5;
+    z = x - y;
+    a = x * y;
+    if (x > y) then
+        output(x);
+    end if
+    while (x > y) loop
+        x = x - 1;
+    end loop
+end
