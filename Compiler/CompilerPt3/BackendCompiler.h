@@ -378,7 +378,7 @@ private:
 
 
     bool op(string term) {
-        return (term == "+" || term == "-" || term == "/" || term == "" || term == "%" || term == ">" || term == ">=" ||
+        return (term == "+" || term == "-" || term == "/" || term == "*" || term == "%" || term == ">" || term == ">=" ||
                 term == "<" || term == "<=" || term == "==" || term == "!=" || term == "and" || term == "or");
     }
 
